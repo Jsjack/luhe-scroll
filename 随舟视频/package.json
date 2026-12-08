@@ -1,0 +1,1 @@
+{"name":"luhe-voyage","private":true,"type":"module","scripts":{"lint":"hyperframes lint","render":"hyperframes render --output 潞河随舟.mp4 --fps 24 --quality high"}}

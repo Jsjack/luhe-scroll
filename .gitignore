@@ -2,3 +2,4 @@ node_modules/
 .DS_Store
 # 视频渲染中间帧，可由 随舟视频/capture.cjs 重新生成
 随舟视频/frames/
+随舟视频/.hyperframes/

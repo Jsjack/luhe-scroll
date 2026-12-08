@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1280, height=720">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{width:1280px;height:720px;margin:0;overflow:hidden;background:#eadbb6}
+#root{position:relative;width:100%;height:100%;overflow:hidden;font-family:serif}
+#voyage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#title-card{position:absolute;left:56px;top:54px;padding:15px 27px 17px;background:rgba(234,219,182,.83);border-left:5px solid #a33f2c;box-shadow:0 6px 28px #5449392b;color:#544939}
+#title-card{font-size:49px;line-height:1.12;font-weight:600;letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="luhe-voyage" data-start="0" data-duration="10" data-width="1280" data-height="720">
+<video id="voyage" src="voyage-source.mp4" data-start="0" data-duration="10" data-track-index="0" muted playsinline></video>
+<div id="title-card" class="clip" data-start="0" data-duration="3.1" data-track-index="1">潞河随舟</div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const timeline=gsap.timeline({paused:true});
+timeline.from('#title-card',{opacity:0,y:25,duration:.75,ease:'power2.out'},.18);
+window.__timelines['luhe-voyage']=timeline;
+</script>
+</body>
+</html>
