@@ -61,3 +61,39 @@ npm start
 “西岸浮桥与沿河市肆”选取原卷横向坐标约 5 至 1755 像素的一段。原卷融绘图以这段画作为底，使用固定正交机位配准补入的篷舟、泊缆、货担、茶器和布摊。三维取景图由漫游模型独立渲染。原图可辨识蓝边白心的横招，字号小字无法确读。另加的“茶”“布”木质行牌以楷书书写，用作行业示意。
 
 在地址末尾加 `?capture&folio` 可显示原卷融绘机位，以 1750:640 的视窗比例观看。加 `?capture&market` 可显示三维市肆取景机位。普通打开方式继续进入可交互漫游。
+
+## 在线访问
+
+| 项目 | 地址 |
+| --- | --- |
+| 公开作品页 | https://jsjack.github.io/luhe-scroll/ |
+| 代码仓库 | https://github.com/Jsjack/luhe-scroll |
+
+托管方式为 GitHub Pages，发布源是 `main` 分支根目录。仓库内的 `.nojekyll` 使 Pages 跳过 Jekyll 处理，`index.html`、`assets` 与源码按原样直出。
+
+### 访问前提
+
+- 浏览器需支持 WebGL 2，建议使用较新版本的 Chrome、Edge 或 Safari。不支持 WebGL 2 时，漫游画面无法初始化，页面会提示刷新，仍可打开「原画对照」查看底图。
+- 站点为纯静态托管，无服务端依赖，无需登录或授权。首屏加载 `assets/world.js`（约 711 KB）与 `assets/scroll.jpg`（约 1.5 MB），其余资源按需读取。
+- 仓库为 Public，使用 GitHub Pages 免费额度，无额外费用。在中国大陆访问 `github.io` 可能需网络代理，这是访问域名本身的可达性问题，与站点配置无关。
+
+### 后续更新与重新部署
+
+修改源码后按以下步骤发布，Pages 会在推送后自动重建：
+
+```sh
+npm run build              # 重建 assets/world.js
+git add -A
+git commit -m "描述本次改动"
+git push origin main
+```
+
+约 1 分钟内生效，可在浏览器强制刷新（Cmd/Ctrl + Shift + R）以避开缓存。构建状态可查：
+
+```sh
+gh api repos/Jsjack/luhe-scroll/pages/builds/latest --jq .status
+```
+
+若 `git push` 报 `HTTP 408`、`CONNECT tunnel failed 502` 或 `Empty reply from server`，通常是本机代理对大体积 git 传输不耐受，而非仓库权限问题。可依次尝试：重试推送、减少单次推送体积（分多个小提交）、改用 SSH 远程地址或在 GitHub Desktop 中推送。首次上传即因该现象改用 GitHub Git Data API 逐文件上传完成，提交记录与分支结构不受影响。
+
+以下内容不入库，可用仓库内脚本重新生成：`node_modules/`、`随舟视频/frames/`（渲染中间帧，由 `随舟视频/capture.cjs` 重新捕获）、`随舟视频/.hyperframes/`（渲染缓存）、`.DS_Store`。
