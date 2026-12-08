@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>潞河入画 · 督运图三维漫游</title><link rel="stylesheet" href="assets/style.css"><script defer src="assets/world.js"></script></head>
+<body>
+<header><div class="brand"><span class="seal">潞<br>河</span><strong>潞河入画</strong><i></i><small>数字长卷</small></div><nav><button id="compare">▧　原画对照</button><button id="help" aria-label="操作指南">?</button></nav></header>
+<main><canvas tabindex="0" aria-label="三维河岸场景，拖动旋转，滚轮拉近，WASD移动"></canvas><div class="texture"></div>
+<div class="caption"><small>《潞河督运图》局部</small><h1>潞河行舟</h1><p id="desc">大帆横江，朱旗映水。</p></div>
+<div id="modes"><button id="orbit" aria-pressed="true">环顾</button><button id="follow" aria-pressed="false">随舟</button><button id="fly" aria-pressed="false">自由飞行</button></div>
+<div id="status" role="status">正在铺展河岸与舟楫…</div>
+<div class="controls"><span id="hint">拖动环顾　·　滚轮缩放　·　WASD 平移</span><button id="reset">↺　归位</button></div>
+<div class="touch" hidden><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key="e">升</button><button data-key="q">降</button></div>
+</main>
+<footer><div class="guide"><span class="kicker">卷中游线</span><b>循卷寻景</b></div><div class="route"><div class="strip"></div><div class="stops" aria-label="切换取景点"></div></div></footer>
+<dialog id="panel"><div class="modalHead"><h2></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+</body></html>

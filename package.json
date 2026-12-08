@@ -1,0 +1,5 @@
+{
+  "name":"luhe-scroll","version":"1.0.0","private":true,"type":"module",
+  "scripts":{"build":"esbuild src/main.ts --bundle --minify --loader:.jpg=dataurl --legal-comments=eof --target=es2020 --outfile=assets/world.js","start":"node serve.mjs"},
+  "dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.25.12"}
+}
